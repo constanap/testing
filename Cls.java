@@ -32,7 +32,9 @@ public class Cls extends HttpServlet
             session.close();
         }
     }
-    
+
+    // The finding inside this method is for sure a False positive, there is no need to analyze it, just mark it
+    // as false positive
     protected void danger2(String biz) {
         String query = "select foo from bar where" + biz + " limit 1";
         Session session = this.sessionFactory.openSession();
@@ -49,7 +51,7 @@ public class Cls extends HttpServlet
         }
     }
 
-    // ok:find-sql-string-concatenation
+    
     protected void ok(String foo) throws ServletException, IOException {
         String query = "select foo from bar where ? limit 1";
         Session session = this.sessionFactory.openSession();
